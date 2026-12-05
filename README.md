@@ -2,7 +2,7 @@
 
 Deploy **VentureX ERP & CRM** — the AI-native business operating system for Laravel — to your own Ubuntu server in one workflow run. This composite action provisions PHP 8.4, MySQL, Nginx, Node.js 22, configures Laravel (including `.env`, migrations, caching, storage linking), installs a queue worker and scheduler, and can optionally enable HTTPS with Let's Encrypt.
 
-> **Product test status (2026-12-02):** the VentureX ERP & CRM application suite passes **690 tests (24,842 assertions)**, exit 0, with **1,147 static checks at 0 errors** and a passing AERO X safety/grounding gate. This deploy Action's own CI is green on `v1.3.0`; a full deployment against a real server was **not** executed in this audit and is not claimed. This action never prints credentials and never creates a default administrator account.
+> **Product test status (2026-12-05):** the VentureX ERP & CRM application suite passes **690 tests (24,841 assertions)**, exit 0, with **1,320 static checks at 0 errors** and a passing AERO X safety/grounding gate. This deploy Action's own CI is green on `v1.3.2`; a full deployment against a real server was **not** executed in this audit and is not claimed. This action never prints credentials and never creates a default administrator account.
 
 [![GitHub Marketplace](https://img.shields.io/badge/Available%20on-GitHub%20Marketplace-blue)](https://github.com/marketplace/actions/venturex-erp-crm-deploy)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
@@ -116,7 +116,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy VentureX ERP
-        uses: SHIVAM73566/venturex-deploy-action@v1.3.0
+        uses: SHIVAM73566/venturex-deploy-action@v1.3.2
         with:
           server-host: ${{ secrets.SERVER_HOST }}
           server-user: ${{ secrets.SERVER_USER }}
@@ -141,7 +141,7 @@ jobs:
 **1. Deploy to a fresh DigitalOcean droplet**
 
 ```yaml
-      - uses: SHIVAM73566/venturex-deploy-action@v1.3.0
+      - uses: SHIVAM73566/venturex-deploy-action@v1.3.2
         with:
           server-host: ${{ secrets.DO_SERVER_IP }}
           server-user: root
@@ -153,7 +153,7 @@ jobs:
 **2. Deploy to a custom SSH port with a non-root user**
 
 ```yaml
-      - uses: SHIVAM73566/venturex-deploy-action@v1.3.0
+      - uses: SHIVAM73566/venturex-deploy-action@v1.3.2
         with:
           server-host: erp.yourdomain.com
           server-user: deploy
@@ -166,7 +166,7 @@ jobs:
 **3. Pin a PHP version and install path**
 
 ```yaml
-      - uses: SHIVAM73566/venturex-deploy-action@v1.3.0
+      - uses: SHIVAM73566/venturex-deploy-action@v1.3.2
         with:
           server-host: ${{ secrets.SERVER_HOST }}
           server-user: root
