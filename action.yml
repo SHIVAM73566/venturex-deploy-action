@@ -426,14 +426,14 @@ runs:
         "${SUDO[@]}" mkdir -p "$INSTALL_PATH"
         "${SUDO[@]}" chown "$(id -u):$(id -g)" "$INSTALL_PATH"
         if [ -d "$APP_DIR/.git" ]; then
-          git -C "$APP_DIR" remote set-url origin https://github.com/SHIVAM73566/VentureX-ERP-CRM.git
+          git -C "$APP_DIR" remote set-url origin https://github.com/SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE.git
           git -C "$APP_DIR" fetch --depth 1 origin main
           git -C "$APP_DIR" reset --hard origin/main
         elif [ -e "$APP_DIR" ]; then
           echo "ERROR: ${APP_DIR} exists but is not a git repository. Refusing to overwrite it." >&2
           exit 1
         else
-          git clone --depth 1 https://github.com/SHIVAM73566/VentureX-ERP-CRM.git "$APP_DIR"
+          git clone --depth 1 https://github.com/SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE.git "$APP_DIR"
         fi
 
         echo "==> Configuring the environment file"

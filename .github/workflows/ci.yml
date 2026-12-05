@@ -12,14 +12,129 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Lint action.yml with actionlint
         uses: raven-actions/actionlint@v2
 
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
       - name: Validate action.yml is parseable YAML
         run: |
           python3 -c "import yaml,sys; yaml.safe_load(open('action.yml')); print('action.yml: YAML parse OK')"
+
+      - name: Validate GitHub Marketplace metadata
+        run: |
+          python3 - <<'PYTHON'
+          import re
+          import sys
+          import yaml
+
+          with open('action.yml', encoding='utf-8') as handle:
+              action = yaml.safe_load(handle)
+
+          errors = []
+
+          name = action.get('name')
+          if not isinstance(name, str) or not name.strip() or len(name) > 100:
+              errors.append('name must be a non-empty string <= 100 characters')
+
+          description = action.get('description')
+          if not isinstance(description, str) or not description.strip() or len(description) > 125:
+              errors.append('description must be a non-empty string <= 125 characters')
+
+          if not isinstance(action.get('author'), str) or not action['author'].strip():
+              errors.append('author is required')
+
+          runs = action.get('runs') or {}
+          using = runs.get('using')
+          if using not in {'node20', 'node24', 'composite', 'docker'}:
+              errors.append(f'unsupported runs.using: {using!r}')
+
+          if using == 'composite':
+              steps = runs.get('steps')
+              if not isinstance(steps, list) or not steps:
+                  errors.append('composite actions require a non-empty runs.steps list')
+              else:
+                  for index, step in enumerate(steps):
+                      if not isinstance(step, dict):
+                          errors.append(f'runs.steps[{index}] must be a mapping')
+                          continue
+                      if not step.get('name') and not step.get('uses'):
+                          errors.append(f'runs.steps[{index}] needs name or uses')
+                      if step.get('uses') and step.get('run'):
+                          errors.append(f'runs.steps[{index}] cannot set both uses and run')
+
+          branding = action.get('branding') or {}
+          valid_icons = {
+              'activity', 'airplay', 'alert-circle', 'alert-octagon', 'alert-triangle',
+              'align-center', 'align-justify', 'align-left', 'align-right', 'anchor',
+              'aperture', 'archive', 'arrow-down-circle', 'arrow-down-left',
+              'arrow-down-right', 'arrow-down', 'arrow-left-circle', 'arrow-left',
+              'arrow-right-circle', 'arrow-right', 'arrow-up-circle', 'arrow-up-left',
+              'arrow-up-right', 'arrow-up', 'at-sign', 'award', 'bar-chart-2',
+              'bar-chart', 'battery-charging', 'battery', 'bell-off', 'bell', 'bluetooth',
+              'bold', 'book-open', 'book', 'bookmark', 'box', 'briefcase', 'calendar',
+              'camera-off', 'camera', 'cast', 'check-circle', 'check-square', 'check',
+              'chevron-down', 'chevron-left', 'chevron-right', 'chevron-up', 'chevrons-down',
+              'chevrons-left', 'chevrons-right', 'chevrons-up', 'chrome', 'circle', 'clipboard',
+              'clock', 'cloud-drizzle', 'cloud-lightning', 'cloud-off', 'cloud-rain',
+              'cloud-snow', 'cloud', 'code', 'command', 'compass', 'copy', 'corner-down-left',
+              'corner-down-right', 'corner-left-down', 'corner-left-up', 'corner-right-down',
+              'corner-right-up', 'corner-up-left', 'corner-up-right', 'cpu', 'credit-card',
+              'crop', 'crosshair', 'database', 'delete', 'disc', 'dollar-sign', 'download-cloud',
+              'download', 'droplet', 'edit-2', 'edit-3', 'edit', 'external-link', 'eye-off',
+              'eye', 'facebook', 'fast-forward', 'feather', 'file-minus', 'file-plus',
+              'file-text', 'file', 'film', 'filter', 'flag', 'folder-minus', 'folder-plus',
+              'folder', 'gift', 'git-branch', 'git-commit', 'git-merge', 'git-pull-request',
+              'github', 'gitlab', 'globe', 'grid', 'hard-drive', 'hash', 'headphones',
+              'heart', 'help-circle', 'hexagon', 'home', 'image', 'inbox', 'info',
+              'instagram', 'italic', 'layers', 'layout', 'life-buoy', 'link-2', 'link',
+              'linkedin', 'list', 'loader', 'lock', 'log-in', 'log-out', 'mail', 'map-pin',
+              'map', 'maximize-2', 'maximize', 'menu', 'message-circle', 'message-square',
+              'mic-off', 'mic', 'minimize-2', 'minimize', 'minus-circle', 'minus-square',
+              'minus', 'monitor', 'moon', 'more-horizontal', 'more-vertical', 'move',
+              'music', 'navigation-2', 'navigation', 'octagon', 'package', 'paperclip',
+              'pause-circle', 'pause', 'percent', 'phone-call', 'phone-forwarded',
+              'phone-incoming', 'phone-missed', 'phone-off', 'phone-outgoing', 'phone',
+              'pie-chart', 'play-circle', 'play', 'plus-circle', 'plus-square', 'plus',
+              'pocket', 'power', 'printer', 'radio', 'refresh-ccw', 'refresh-cw', 'repeat',
+              'rewind', 'rotate-ccw', 'rotate-cw', 'rss', 'save', 'scissors', 'search',
+              'send', 'server', 'settings', 'share-2', 'share', 'shield-off', 'shield',
+              'shopping-bag', 'shopping-cart', 'shuffle', 'sidebar', 'skip-back',
+              'skip-forward', 'slack', 'slash', 'sliders', 'smartphone', 'speaker',
+              'square', 'star', 'stop-circle', 'sun', 'sunrise', 'sunset', 'tablet',
+              'tag', 'target', 'terminal', 'thermometer', 'thumbs-down', 'thumbs-up',
+              'toggle-left', 'toggle-right', 'trash-2', 'trash', 'trello', 'trending-down',
+              'trending-up', 'triangle', 'truck', 'tv', 'twitch', 'twitter', 'type',
+              'umbrella', 'underline', 'unlock', 'upload-cloud', 'upload', 'user-check',
+              'user-minus', 'user-plus', 'user-x', 'user', 'users', 'video-off', 'video',
+              'voicemail', 'volume-1', 'volume-2', 'volume-x', 'volume', 'watch',
+              'wifi-off', 'wifi', 'wind', 'x-circle', 'x-square', 'x', 'youtube',
+              'zap-off', 'zap', 'zoom-in', 'zoom-out',
+          }
+          valid_colors = {'white', 'yellow', 'blue', 'green', 'orange', 'red', 'purple', 'gray-dark'}
+
+          icon = branding.get('icon')
+          color = branding.get('color')
+          if icon not in valid_icons:
+              errors.append(f'branding.icon is not in the GitHub Marketplace allow-list: {icon!r}')
+          if color not in valid_colors:
+              errors.append(f'branding.color is not in the GitHub Marketplace allow-list: {color!r}')
+
+          with open('README.md', encoding='utf-8') as handle:
+              readme = handle.read()
+          if not readme.strip():
+              errors.append('README.md must not be empty')
+
+          if errors:
+              for error in errors:
+                  print(f'MARKETPLACE ERROR: {error}')
+              sys.exit(1)
+
+          print('GitHub Marketplace metadata validation passed.')
+          PYTHON
 
       - name: Check for forbidden patterns
         run: |

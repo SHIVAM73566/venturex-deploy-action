@@ -275,10 +275,10 @@ Pricing information may appear on the GitHub Marketplace listing; this README de
 
 ## Support
 
-- Product documentation: <https://github.com/SHIVAM73566/VentureX-ERP-CRM/tree/main/documentation>
-- Getting Started: <https://github.com/SHIVAM73566/VentureX-ERP-CRM/blob/main/documentation/GETTING-STARTED.md>
-- 84-pipeline RAG guide: <https://github.com/SHIVAM73566/VentureX-ERP-CRM/blob/main/documentation/RAG-GUIDE.md>
-- Issues: <https://github.com/SHIVAM73566/VentureX-ERP-CRM/issues>
+- Product documentation: <https://github.com/SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE/tree/main/documentation>
+- Getting Started: <https://github.com/SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE/blob/main/documentation/GETTING-STARTED.md>
+- 84-pipeline RAG guide: <https://github.com/SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE/blob/main/documentation/RAG-GUIDE.md>
+- Issues: <https://github.com/SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE/issues>
 - Maintainer: Shivam Chaturvedi — chaturvedishivam179@gmail.com
 
 ## License
