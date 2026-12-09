@@ -116,7 +116,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy VentureX ERP
-        uses: SHIVAM73566/venturex-deploy-action@v1.3.3
+        uses: SHIVAM73566/venturex-deploy-action@v1.3.4
         with:
           server-host: ${{ secrets.SERVER_HOST }}
           server-user: ${{ secrets.SERVER_USER }}
@@ -141,7 +141,7 @@ jobs:
 **1. Deploy to a fresh DigitalOcean droplet**
 
 ```yaml
-      - uses: SHIVAM73566/venturex-deploy-action@v1.3.3
+      - uses: SHIVAM73566/venturex-deploy-action@v1.3.4
         with:
           server-host: ${{ secrets.DO_SERVER_IP }}
           server-user: root
@@ -153,7 +153,7 @@ jobs:
 **2. Deploy to a custom SSH port with a non-root user**
 
 ```yaml
-      - uses: SHIVAM73566/venturex-deploy-action@v1.3.3
+      - uses: SHIVAM73566/venturex-deploy-action@v1.3.4
         with:
           server-host: erp.yourdomain.com
           server-user: deploy
@@ -166,7 +166,7 @@ jobs:
 **3. Pin a PHP version and install path**
 
 ```yaml
-      - uses: SHIVAM73566/venturex-deploy-action@v1.3.3
+      - uses: SHIVAM73566/venturex-deploy-action@v1.3.4
         with:
           server-host: ${{ secrets.SERVER_HOST }}
           server-user: root
