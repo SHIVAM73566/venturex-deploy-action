@@ -7,7 +7,7 @@ VentureX ERP & CRM `main` branch.
 ### Product verification (2026-12-09)
 
 - PHP/Laravel suite: **697 tests (24,873 assertions), 0 failed, 0 errors**, exit 0.
-- Rust security engine: **39 tests (37 unit + 2 integration), 0 failed**;
+- Rust security engine: **41 tests (39 unit + 2 integration), 0 failed**;
   `cargo fmt --check` and `cargo clippy -D warnings` clean.
 - Python trainer and audit helper: **20 tests, 0 failed**, plus offline self-tests.
 - Static repository/workflow validation: **1,401 checks, 0 errors, 0 warnings**.
